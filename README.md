@@ -137,3 +137,7 @@ pytest
 ## Schedule
 
 Cron `0 4,8,12,16,20,0 * * *` UTC → 6×/day (every 4 hours). Triggered by [.github/workflows/bot.yml](.github/workflows/bot.yml) or manually via `workflow_dispatch`.
+
+---
+
+Built by [Mohamed Gado](https://www.mohamedgado.com) ([project page](https://www.mohamedgado.com/projects/noon-deals-bot)).
