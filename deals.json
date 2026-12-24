@@ -1,6 +1,42 @@
 {
  "deals": [
   {
+   "sku": "Z77BC07CBD2FDA9DF5FD8Z",
+   "name": "مضخة الثدي اليدوية (180 مل)",
+   "brand": "",
+   "category": "baby-products/feeding-16153",
+   "store_name": "Swiss Store",
+   "image_url": "https://f.nooncdn.com/p/pzsku/Z77BC07CBD2FDA9DF5FD8Z/45/1756465209/d9ea7dff-78c3-40ed-a908-f49b073dd60f.jpg",
+   "sale_price": 464.07,
+   "original_price": 974.0,
+   "discount_pct": 52,
+   "rating": 5.0,
+   "rating_count": 1,
+   "fulfilled_by_noon": false,
+   "free_delivery": true,
+   "is_bestseller": false,
+   "url": "https://www.noon.com/egypt-en/180/Z77BC07CBD2FDA9DF5FD8Z/p/?o=z77bc07cbd2fda9df5fd8z-1&utm_campaign=CMP2ce0b63a6a1anoon&utm_medium=AFFccacc092d97d&utm_source=C1000264L&adjust_deeplink_js=1",
+   "posted_at": "2026-12-24T21:01:31.243118+00:00"
+  },
+  {
+   "sku": "ZF6C4E59BD2DA7C282BA6Z",
+   "name": "Manual Breast Pump (150 ml)",
+   "brand": "",
+   "category": "baby-products/feeding-16153",
+   "store_name": "Swiss Store",
+   "image_url": "https://f.nooncdn.com/p/pzsku/ZF6C4E59BD2DA7C282BA6Z/45/_/1729677798/6aa8c3e0-bbc0-4a06-a5cd-443cc309c089.jpg",
+   "sale_price": 563.06,
+   "original_price": 1000.0,
+   "discount_pct": 43,
+   "rating": 3.0,
+   "rating_count": 4,
+   "fulfilled_by_noon": false,
+   "free_delivery": true,
+   "is_bestseller": false,
+   "url": "https://www.noon.com/egypt-en/manual-breast-pump-150-ml/ZF6C4E59BD2DA7C282BA6Z/p/?o=zf6c4e59bd2da7c282ba6z-1&utm_campaign=CMP2ce0b63a6a1anoon&utm_medium=AFFccacc092d97d&utm_source=C1000264L&adjust_deeplink_js=1",
+   "posted_at": "2026-12-24T21:01:20.231421+00:00"
+  },
+  {
    "sku": "Z584E3B2C5F999D763FF2Z",
    "name": "wet brush 100 original detan elsa",
    "brand": "",
