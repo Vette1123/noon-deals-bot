@@ -14,11 +14,12 @@ concurrency:
 jobs:
   post-deals:
     runs-on: ubuntu-22.04
+    timeout-minutes: 20
     permissions:
       contents: write
 
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
 
@@ -40,7 +41,7 @@ jobs:
           echo "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/cloudflare-warp-archive-keyring.gpg] https://pkg.cloudflareclient.com/ $(lsb_release -cs) main" \
             | sudo tee /etc/apt/sources.list.d/cloudflare-client.list
           sudo apt-get update
-          sudo apt-get install -y cloudflare-warp
+          sudo apt-get -o Acquire::Retries=5 install -y cloudflare-warp
           sudo systemctl start warp-svc
           # warp-svc needs a moment before it'll accept CLI commands
           for i in {1..15}; do
@@ -96,16 +97,17 @@ jobs:
     needs: post-deals
     if: always()
     runs-on: ubuntu-22.04
+    timeout-minutes: 15
     permissions:
       contents: read
       pages: write
       id-token: write
     environment:
       name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
+      url: ${{ steps.deploy.outputs.page_url || steps.again.outputs.page_url }}
 
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
         with:
           # post-deals has just pushed the updated deals.json.
           ref: main
@@ -123,7 +125,7 @@ jobs:
       # build_type=workflow; a fork needs Settings > Pages > Source: GitHub Actions.
       - name: Configure Pages
         id: pages
-        uses: actions/configure-pages@v5
+        uses: actions/configure-pages@v6
 
       - name: Build site
         env:
@@ -142,13 +144,24 @@ jobs:
           NOON_COUPON_CODE: ${{ secrets.NOON_COUPON_CODE }}
         run: python site_builder.py
 
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: public
 
       - name: Deploy to GitHub Pages
         id: deploy
-        uses: actions/deploy-pages@v4
+        continue-on-error: true
+        uses: actions/deploy-pages@v5
+
+      # GitHub lists an upload a few seconds late: 15 runs went red on "no artifact found".
+      - name: Wait for the upload to be listed
+        if: steps.deploy.outcome == 'failure'
+        run: sleep 20
+
+      - name: Deploy to GitHub Pages, second try
+        id: again
+        if: steps.deploy.outcome == 'failure'
+        uses: actions/deploy-pages@v5
 
       # After the deploy, never before: IndexNow crawlers fetch a submitted URL
       # within minutes, and one that still 404s because Pages has not swapped the

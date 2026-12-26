@@ -11,4 +11,5 @@ Read the lessons touching an area before starting work there.
 
 | Date | Lesson | The one thing |
 |---|---|---|
+| 2026-12-26 | [The Pages deploy tries twice](2026-12-26-pages-deploy-second-try.md) | GitHub lists an upload a few seconds late; wait and deploy again, do not go red |
 | 2026-08-21 | [Facebook Page crosspost turned on](2026-08-21-facebook-page-setup.md) | The number in a Page's `profile.php?id=` URL is not the Graph API Page ID. |
